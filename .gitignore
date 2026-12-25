@@ -20,9 +20,10 @@ tmp/
 artifacts/
 logs/
 results/
+Archive/
 
 # Research inputs that must not be redistributed
-Datasets/
+/Datasets/
 Baselines PDF/
 paper/
 data/raw/

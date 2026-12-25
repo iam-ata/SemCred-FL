@@ -13,7 +13,6 @@ import yaml  # type: ignore[import-untyped]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MAX_REPOSITORY_FILE_BYTES = 50 * 1024 * 1024
-EXPECTED_VERSION = "0.1.0"
 EXPECTED_AUTHORS = ("Nahideh Derakhshanfard", "Ata Mohammadi")
 REQUIRED_FILES = (
     ".gitattributes",
@@ -27,9 +26,23 @@ REQUIRED_FILES = (
     "LICENSE",
     "README.md",
     "SECURITY.md",
+    "VERSION",
+    "configs/datasets/ciciot2023.yaml",
+    "configs/datasets/edge_iiotset.yaml",
     "environment.yml",
     "pyproject.toml",
 )
+
+
+def _expected_version(root: Path) -> str:
+    """Return the current version from the root VERSION file."""
+
+    version = (root / "VERSION").read_text(encoding="utf-8").strip()
+    if not version:
+        raise RuntimeError("VERSION is empty")
+    return version
+
+
 FORBIDDEN_TOP_LEVEL = frozenset(
     {
         ".mypy_cache",
@@ -37,6 +50,7 @@ FORBIDDEN_TOP_LEVEL = frozenset(
         ".ruff_cache",
         ".staging",
         "artifacts",
+        "Archive",
         "Baselines PDF",
         "Datasets",
         "paper",
@@ -94,6 +108,7 @@ def _metadata_errors(root: Path) -> list[str]:
     """Return cross-format version and creator inconsistencies."""
 
     errors: list[str] = []
+    expected_version = _expected_version(root)
     project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     citation = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
     zenodo = json.loads((root / ".zenodo.json").read_text(encoding="utf-8"))
@@ -104,8 +119,8 @@ def _metadata_errors(root: Path) -> list[str]:
         ".zenodo.json": str(zenodo.get("version")),
     }
     for source, version in versions.items():
-        if version != EXPECTED_VERSION:
-            errors.append(f"{source} version is {version}, expected {EXPECTED_VERSION}")
+        if version != expected_version:
+            errors.append(f"{source} version is {version}, expected {expected_version}")
 
     project_authors = tuple(item.get("name") for item in project.get("authors", ()))
     citation_authors = tuple(
@@ -184,7 +199,7 @@ def main() -> int:
         return 2
     total_bytes = sum(path.stat().st_size for path in candidates)
     print("status=ready")
-    print(f"version={EXPECTED_VERSION}")
+    print(f"version={_expected_version(PROJECT_ROOT)}")
     print(f"candidate_files={len(candidates)}")
     print(f"candidate_bytes={total_bytes}")
     print("datasets_included=false")

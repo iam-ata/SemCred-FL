@@ -1,0 +1,380 @@
+schema_version: 2
+
+dataset:
+  id: cic_iot_2023
+  title: CICIoT2023
+  primary_task: attack_family_plus_benign
+  fine_grained_labels_are_secondary: true
+  official_page: https://www.unb.ca/cic/datasets/iotdataset-2023.html
+  primary_paper_doi: https://doi.org/10.3390/s23135941
+
+local_archive:
+  expected_relative_path: Datasets/CICIoT2023.zip
+  byte_size: 500559747
+  sha256: 793b212d1dc40973068d06cec4d0676eaf7f17436a859dfa522303e199c7ea5a
+  contents: three_pre_split_csv_files
+  provenance_status: likely_kaggle_himadri07_derivative_not_cryptographically_verified
+  probable_mirror_page: https://www.kaggle.com/datasets/himadri07/ciciot2023
+  confirmatory_eligible: false
+  exclusion_reason: >-
+    The archive contains only random train, validation, and test CSV splits. It has
+    no original source-file, capture, session, device, or scenario identifiers, and
+    measured duplicate overlap crosses the supplied split boundaries.
+
+official_source_archive:
+  expected_relative_path: Datasets/CICIoT2023/Downloads/CSV.zip
+  byte_size: 2141834171
+  sha256: b18c8b58ce8c2ee5f058eb72ffad1f2f9ee40afe89b6d3b53a8f3189551cfe5d
+  archive_file_entries: 310
+  extracted_csv_files: 309
+  extracted_root: Datasets/CICIoT2023/Downloads/CSV/CSV
+  source_label_directories: 34
+  provenance_status: downloaded_through_official_cic_form_locally_hashed
+  confirmatory_eligible: false
+  exclusion_reason: >-
+    The official source is present, adapter-compatible, locally hashed, and fully
+    prepared through client partitioning. Its explicit original-dataset license
+    remains unresolved. The local hash has not been matched to an independently
+    published provider checksum, and the source does not support
+    capture/session-generalization claims.
+
+license:
+  status: unresolved
+  note: >-
+    The official CIC page provides a download form but no explicit dataset license
+    on the public page. The mirror's MIT metadata is not treated as authority for
+    the original CIC data.
+
+inputs:
+  confirmatory:
+    required_relative_path: Datasets/CICIoT2023/Downloads/CSV/CSV
+    required_contents:
+      - 309_original_provider_csv_files
+      - supplementary_material
+      - provider_readme_files
+    status: available_primary_family_preparation_complete_license_unresolved
+  smoke:
+    train: Datasets/CICIoT2023/CICIOT23/train/train.csv
+    validation: Datasets/CICIoT2023/CICIOT23/validation/validation.csv
+    test: Datasets/CICIoT2023/CICIOT23/test/test.csv
+    status: available_derivative
+
+schema:
+  official_source:
+    expected_column_count: 39
+    label_source: parent_directory
+    label_columns:
+      binary: null
+      fine_grained: null
+    schema_id: 19b3e0f0217c3eb4
+  derivative_smoke:
+    expected_column_count: 47
+    label_columns:
+      binary: null
+      fine_grained: label
+  split_group_candidates:
+    - exact_record_fingerprint_component
+    - canonical_record_after_exact_deduplication
+  diagnostic_only_group_keys:
+    - source_file
+    - source_directory
+  prohibited_model_features: []
+  note: >-
+    The official files contain 39 numeric predictors and no label column. The
+    adapter derives the exact fine label from an explicit parent-directory map and
+    preserves the original CSV file as provenance. The provider README describes
+    all 309 CSVs as a combined and shuffled dataset, so source_file, source_directory,
+    and row adjacency are diagnostic metadata rather than capture or temporal groups.
+    Neither this official CSV distribution nor the derivative files expose a
+    defensible capture-level grouping column.
+
+phase_2c_evidence:
+  phase_2b_audit_id: eb41b084eeb07a425e28985b989f9e4ba2f9966f5827ea33e57ebe4443514e24
+  phase_2c_analysis_id: 4ca1ad75e446bb98d7a1836d07d7331564040897527a6445523855b0ad824211
+  complete: true
+  valid_rows: 46775660
+  raw_unique_fingerprints: 21055707
+  primary_conflict_fingerprints: 461347
+  primary_conflict_occurrences: 13807409
+  fine_only_conflict_fingerprints: 81553
+  fine_only_conflict_occurrences: 513304
+  raw_primary_consistent_unique_fingerprints: 20594360
+
+preparation_policy:
+  policy_id: 808eeb35dfdb5fcf1e6fcd77b52f78be57ad67e1d345375ad6b9fff3556dd601
+  fingerprint_stage: after_validation_and_canonicalization
+  primary_conflict_action: exclude_entire_component
+  fine_only_conflict_action: keep_for_primary_exclude_from_fine_analysis
+  duplicate_action: keep_one_canonical_representative
+  representative_order: [source_file, source_row]
+  numeric_parser: finite_decimal_or_hex_to_canonical_decimal
+  categorical_columns: []
+  dropped_columns: []
+  continuous_columns:
+    - Header_Length
+    - Protocol Type
+    - Time_To_Live
+    - Rate
+    - fin_flag_number
+    - syn_flag_number
+    - rst_flag_number
+    - psh_flag_number
+    - ack_flag_number
+    - ece_flag_number
+    - cwr_flag_number
+    - ack_count
+    - syn_count
+    - fin_count
+    - rst_count
+    - HTTP
+    - HTTPS
+    - DNS
+    - Telnet
+    - SMTP
+    - SSH
+    - IRC
+    - TCP
+    - UDP
+    - DHCP
+    - ARP
+    - ICMP
+    - IGMP
+    - IPv
+    - LLC
+    - Tot sum
+    - Min
+    - Max
+    - AVG
+    - Std
+    - Tot size
+    - IAT
+    - Number
+    - Variance
+
+phase_3b_plan:
+  plan_id: 459997fb13595092a904ec6a3d08dfe4966a49d65e7c1c1486fab08f67e81a13
+  status: full_primary_task_assignment_complete
+  split_id: 590fb686703ef03c30314499629f13d8b083f24f45348f3cd289198abcac99ca
+  canonical_corpus_id: 4d2185287b18333ccb89a31851c90ff5588864de0ccff18662074d8a76021f97
+  base_seed: 20260816
+  target_split_basis_points:
+    train: 7000
+    validation: 1500
+    test: 1500
+  group_policy: fingerprint_deduplicated_record_hash_v1
+  calibration_anchors_per_primary_class: 32
+  scoring_anchors_per_primary_class: 32
+  records: 20594360
+  realized_split_records:
+    train: 14415182
+    validation: 3088931
+    test: 3090247
+  anchors:
+    calibration: 256
+    scoring: 256
+    total: 512
+  federated_train_records_after_anchor_removal: 14414670
+  split_assignment_created: true
+  preprocessing_fitted: false
+  client_partition_created: true
+  primary_structural_gates_passed: true
+  all_fine_labels_present_in_every_split: true
+  claim_boundary: >-
+    This is a deterministic record-level evaluation over canonical, deduplicated,
+    provider-shuffled feature windows. It does not estimate capture- or
+    session-generalization performance.
+
+phase_3c_plan:
+  plan_id: 910eac34dc77f7de6d051a12c4ac3149d031f789d648c37cddac385154aa797a
+  status: full_preprocessing_complete_checksum_verified
+  split_id: 590fb686703ef03c30314499629f13d8b083f24f45348f3cd289198abcac99ca
+  anchor_id: 47bbedb6d010d029778b06ebc18eed4111f377057dd761fa748675744e1b10e7
+  base_seed: 20260816
+  fit_population: federated_train_after_anchor_removal
+  fit_records: 14414670
+  continuous_features: 39
+  categorical_features: 0
+  quantile_method: deterministic_sha256_threshold_sample_numpy_linear
+  quantile_sample_target: 1000000
+  lower_quantile: 0.001
+  upper_quantile: 0.999
+  standard_deviation: population_after_clipping
+  standard_deviation_epsilon: 1.0e-12
+  preprocessed_corpus_id: 8bb930472baf37a4a0b66e479c99aa3701e8025bb654046d95a53cf7af9c76ce
+  preprocessor_id: e39b411b302da0c97ef766c0d8c9e36caa4c718e65f702f40e78705fde497e8a
+  quantile_sample_records: 1000399
+  model_input_dimension: 39
+  transformed_records: 20594360
+  transformed_shards: 309
+  transformed_bytes: 1159467637
+  output_inventory_sha256_verified: true
+  preprocessing_fitted: true
+  transformed_records_created: true
+  client_partition_created: true
+
+phase_3d_plan:
+  plan_id: 6c0788417a6fb5ceb4dc29f168245398716337140e3a72e05852f432be3e7138
+  status: full_client_partition_complete_inventory_verified
+  preprocessed_corpus_id: 8bb930472baf37a4a0b66e479c99aa3701e8025bb654046d95a53cf7af9c76ce
+  preprocessor_id: e39b411b302da0c97ef766c0d8c9e36caa4c718e65f702f40e78705fde497e8a
+  base_seed: 20260816
+  population: federated_train_after_anchor_removal
+  population_records: 14414670
+  num_clients: 50
+  minimum_samples_per_client: 128
+  profiles:
+    iid:
+      accepted_attempt: 0
+      minimum_client_records: 288292
+      maximum_client_records: 288297
+    dirichlet_0_1:
+      alpha: 0.1
+      accepted_attempt: 0
+      minimum_client_records: 326
+      maximum_client_records: 1874534
+    dirichlet_0_3:
+      alpha: 0.3
+      accepted_attempt: 0
+      minimum_client_records: 22369
+      maximum_client_records: 1609321
+    dirichlet_1_0:
+      alpha: 1.0
+      accepted_attempt: 0
+      minimum_client_records: 54463
+      maximum_client_records: 737915
+  assignment_layout: one_training_record_per_row_all_profiles
+  client_partition_id: 25e8770e51b12afc057d8e2346cdc0ef298a9a5574e377ee64a3882b6e79a0ed
+  assignment_shards: 309
+  assignment_records: 14414670
+  assignment_bytes: 543579503
+  output_inventory_sizes_verified: true
+  all_structural_gates_passed: true
+  client_partition_created: true
+  model_training_performed: false
+
+labels:
+  source_directory_to_fine:
+    Backdoor_Malware: Backdoor_Malware
+    Benign_Final: BenignTraffic
+    BrowserHijacking: BrowserHijacking
+    CommandInjection: CommandInjection
+    DDoS-ACK_Fragmentation: DDoS-ACK_Fragmentation
+    DDoS-HTTP_Flood: DDoS-HTTP_Flood
+    DDoS-ICMP_Flood: DDoS-ICMP_Flood
+    DDoS-ICMP_Fragmentation: DDoS-ICMP_Fragmentation
+    DDoS-PSHACK_FLOOD: DDoS-PSHACK_Flood
+    DDoS-RSTFINFLOOD: DDoS-RSTFINFlood
+    DDoS-SYN_Flood: DDoS-SYN_Flood
+    DDoS-SlowLoris: DDoS-SlowLoris
+    DDoS-SynonymousIP_Flood: DDoS-SynonymousIP_Flood
+    DDoS-TCP_Flood: DDoS-TCP_Flood
+    DDoS-UDP_Flood: DDoS-UDP_Flood
+    DDoS-UDP_Fragmentation: DDoS-UDP_Fragmentation
+    DNS_Spoofing: DNS_Spoofing
+    DictionaryBruteForce: DictionaryBruteForce
+    DoS-HTTP_Flood: DoS-HTTP_Flood
+    DoS-SYN_Flood: DoS-SYN_Flood
+    DoS-TCP_Flood: DoS-TCP_Flood
+    DoS-UDP_Flood: DoS-UDP_Flood
+    MITM-ArpSpoofing: MITM-ArpSpoofing
+    Mirai-greeth_flood: Mirai-greeth_flood
+    Mirai-greip_flood: Mirai-greip_flood
+    Mirai-udpplain: Mirai-udpplain
+    Recon-HostDiscovery: Recon-HostDiscovery
+    Recon-OSScan: Recon-OSScan
+    Recon-PingSweep: Recon-PingSweep
+    Recon-PortScan: Recon-PortScan
+    SqlInjection: SqlInjection
+    Uploading_Attack: Uploading_Attack
+    VulnerabilityScan: VulnerabilityScan
+    XSS: XSS
+  family_labels:
+    - benign
+    - brute_force
+    - ddos
+    - dos
+    - mirai
+    - recon
+    - spoofing
+    - web_based
+  fine_labels:
+    - Backdoor_Malware
+    - BenignTraffic
+    - BrowserHijacking
+    - CommandInjection
+    - DDoS-ACK_Fragmentation
+    - DDoS-HTTP_Flood
+    - DDoS-ICMP_Flood
+    - DDoS-ICMP_Fragmentation
+    - DDoS-PSHACK_Flood
+    - DDoS-RSTFINFlood
+    - DDoS-SYN_Flood
+    - DDoS-SlowLoris
+    - DDoS-SynonymousIP_Flood
+    - DDoS-TCP_Flood
+    - DDoS-UDP_Flood
+    - DDoS-UDP_Fragmentation
+    - DNS_Spoofing
+    - DictionaryBruteForce
+    - DoS-HTTP_Flood
+    - DoS-SYN_Flood
+    - DoS-TCP_Flood
+    - DoS-UDP_Flood
+    - MITM-ArpSpoofing
+    - Mirai-greeth_flood
+    - Mirai-greip_flood
+    - Mirai-udpplain
+    - Recon-HostDiscovery
+    - Recon-OSScan
+    - Recon-PingSweep
+    - Recon-PortScan
+    - SqlInjection
+    - Uploading_Attack
+    - VulnerabilityScan
+    - XSS
+  fine_to_family:
+    Backdoor_Malware: web_based
+    BenignTraffic: benign
+    BrowserHijacking: web_based
+    CommandInjection: web_based
+    DDoS-ACK_Fragmentation: ddos
+    DDoS-HTTP_Flood: ddos
+    DDoS-ICMP_Flood: ddos
+    DDoS-ICMP_Fragmentation: ddos
+    DDoS-PSHACK_Flood: ddos
+    DDoS-RSTFINFlood: ddos
+    DDoS-SYN_Flood: ddos
+    DDoS-SlowLoris: ddos
+    DDoS-SynonymousIP_Flood: ddos
+    DDoS-TCP_Flood: ddos
+    DDoS-UDP_Flood: ddos
+    DDoS-UDP_Fragmentation: ddos
+    DNS_Spoofing: spoofing
+    DictionaryBruteForce: brute_force
+    DoS-HTTP_Flood: dos
+    DoS-SYN_Flood: dos
+    DoS-TCP_Flood: dos
+    DoS-UDP_Flood: dos
+    MITM-ArpSpoofing: spoofing
+    Mirai-greeth_flood: mirai
+    Mirai-greip_flood: mirai
+    Mirai-udpplain: mirai
+    Recon-HostDiscovery: recon
+    Recon-OSScan: recon
+    Recon-PingSweep: recon
+    Recon-PortScan: recon
+    SqlInjection: web_based
+    Uploading_Attack: web_based
+    VulnerabilityScan: recon
+    XSS: web_based
+
+quality_gates:
+  require_source_hash: true
+  require_group_disjoint_splits: true
+  require_exact_duplicate_components_within_one_split: true
+  require_primary_conflict_component_exclusion: true
+  require_fine_conflict_exclusion_from_secondary_analysis: true
+  require_canonical_deduplication_before_splitting: true
+  fit_preprocessor_on_federated_train_only: true
+  allow_smoke_input_for_confirmatory_runs: false
+  allow_capture_or_session_generalization_claim: false

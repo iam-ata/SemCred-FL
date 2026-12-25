@@ -19,7 +19,8 @@ def test_release_metadata_is_consistent() -> None:
     citation = yaml.safe_load((PROJECT_ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     zenodo = json.loads((PROJECT_ROOT / ".zenodo.json").read_text(encoding="utf-8"))
 
-    assert project["version"] == citation["version"] == zenodo["version"] == "0.1.0"
+    version = (PROJECT_ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    assert project["version"] == citation["version"] == zenodo["version"] == version
     assert tuple(item["name"] for item in project["authors"]) == EXPECTED_AUTHORS
     assert (
         tuple(f"{item['given-names']} {item['family-names']}" for item in citation["authors"])

@@ -1,0 +1,22 @@
+---
+description: Strict semantic versioning and release rules for SemCred-FL
+alwaysApply: true
+---
+
+# SemCred-FL versioning
+
+Current version is the single line in `VERSION`. Full rules: `docs/VERSIONING.md`.
+
+- Follow Semantic Versioning. Patch releases cover fixes, docs, tests, packaging,
+  metadata, and process only. Do not add experiment behavior in a patch.
+- Never reuse a version number. Never move, retag, or force-push a published tag.
+- Keep `VERSION`, `pyproject.toml`, `src/semcred_fl/__init__.py`, `CITATION.cff`,
+  `.zenodo.json`, `README.md`, `CHANGELOG.md`, and `docs/VERSIONING.md` identical
+  for the current version.
+- Run `python scripts/check_version.py` and fix drift before commit, tag, or push.
+- Do not push until `README.md` shows the new version.
+- Tag format is annotated `vMAJOR.MINOR.PATCH`. Default branch is `main`.
+- After the tag is on the remote, create the GitHub Release with changelog notes
+  and both zip artifacts: `dist/semcred-fl-X.Y.Z.zip` and `dist/semcred-fl.zip`.
+- Do not leave a pushed version without a GitHub Release.
+- Do not commit `dist/` zip files. Attach them to the GitHub Release.

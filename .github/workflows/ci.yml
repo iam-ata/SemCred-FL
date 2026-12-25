@@ -40,5 +40,8 @@ jobs:
       - name: Run tests
         run: python -m pytest -q
 
+      - name: Check version drift
+        run: python scripts/check_version.py
+
       - name: Audit public release contents
         run: python scripts/audit_public_release.py

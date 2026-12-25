@@ -1,0 +1,347 @@
+schema_version: 2
+
+dataset:
+  id: edge_iiotset
+  title: Edge-IIoTset
+  primary_task: attack_family_plus_benign
+  fine_grained_labels_are_secondary: true
+  official_page: https://ieee-dataport.org/8939
+  author_distribution_page: https://www.kaggle.com/datasets/mohamedamineferrag/edgeiiotset-cyber-security-dataset-of-iot-iiot
+  primary_paper_doi: https://doi.org/10.1109/ACCESS.2022.3165809
+
+local_archive:
+  expected_relative_path: Datasets/Edge-IIoTset.zip
+  byte_size: 1746605436
+  sha256: 42df619d4a222c5ae014a3b8ad2017536dbf49fbc2d35145349e6012a65b74ae
+  contents: author_readme_paper_raw_csv_pcap_and_selected_csv
+  provenance_status: author_distribution_with_local_notice
+  confirmatory_eligible: true
+  eligibility_scope: primary_family_with_frozen_capture_and_mitm_flow_claim_boundary
+  qualification: >-
+    Canonicalization, grouped splitting, preprocessing, and client partitioning passed
+    their technical gates. MITM groups remain within-capture flow surrogates, and
+    fine-grained confirmatory evaluation remains excluded.
+
+license:
+  status: verified_local_academic_use_notice
+  academic_use: granted_in_perpetuity
+  commercial_use: author_permission_required
+  evidence:
+    - Datasets/Edge-IIoTset/Readme.txt
+    - Datasets/Edge-IIoTset/Edge_IIoTset__DatasetFL.pdf
+  note: The CC BY 4.0 notice on the paper is not substituted for the dataset notice.
+
+inputs:
+  confirmatory:
+    root: Datasets/Edge-IIoTset/Edge-IIoTset dataset
+    attack_glob: Attack traffic/*.csv
+    normal_glob: Normal traffic/*/*.csv
+    status: available_primary_family_preparation_complete
+  development:
+    dnn: Datasets/Edge-IIoTset/Edge-IIoTset dataset/Selected dataset for ML and DL/DNN-EdgeIIoT-dataset.csv
+    status: available_not_a_frozen_holdout
+  smoke:
+    ml: Datasets/Edge-IIoTset/Edge-IIoTset dataset/Selected dataset for ML and DL/ML-EdgeIIoT-dataset.csv
+    status: available_smoke_only
+
+schema:
+  expected_column_count: 63
+  schema_id: 43dec6c0ee3a522c
+  label_columns:
+    binary: Attack_label
+    fine_grained: Attack_type
+  split_group_candidates:
+    - source_file
+    - capture_or_experiment_run_if_recoverable
+    - endpoint_pair
+    - contiguous_time_block_within_source_file
+    - exact_record_fingerprint_component
+  provisional_primary_group_policy:
+    id: source_capture_plus_mitm_pcap_bidirectional_flow
+    status: frozen_full_assignment_complete_primary_task
+    scope: primary_family_task_only
+    rule: >-
+      Use each raw source capture as one group except MITM. Subdivide the single
+      MITM capture by a PCAP-derived, direction-normalized network-flow key after
+      the CSV-to-PCAP packet-ordinal alignment gate passes.
+    claim_boundary: >-
+      MITM flow groups are within-capture dependence surrogates, not independent
+      capture sessions. This policy cannot support a capture-generalization claim
+      for MITM or a capture-disjoint fine-grained evaluation claim.
+  prohibited_model_features:
+    - frame.time
+    - ip.src_host
+    - ip.dst_host
+    - arp.src.proto_ipv4
+    - arp.dst.proto_ipv4
+    - http.file_data
+    - http.request.full_uri
+    - http.request.uri.query
+    - http.referer
+    - icmp.transmit_timestamp
+    - tcp.options
+    - tcp.payload
+    - tcp.srcport
+    - tcp.dstport
+    - udp.port
+    - dns.qry.name
+    - mqtt.msg
+    - mqtt.topic
+  note: >-
+    Grouping fields are retained only until split assignment and audit. They are
+    removed before preprocessing and never exposed to the detector. Phase 2C froze
+    four categorical fields, continuous parsing for all other retained fields, and
+    removal of the verified constant field icmp.unused. The provider's categorical
+    treatment of dns.qry.name.len is not retained because the paper defines it as an
+    unsigned integer and the raw text values contain DNS names.
+
+phase_2c_evidence:
+  phase_2b_audit_id: 534caa215cbd6ca4fd668e803ad4b1519b6ce89de6bc9045215c8984f6b09973
+  phase_2c_analysis_id: c023ee61bf7d21f465e14b5b30f255ae957e244599c5ca0726a41040af1fe766
+  complete: true
+  valid_rows: 20939622
+  raw_unique_fingerprints: 15235695
+  primary_conflict_fingerprints: 36289
+  primary_conflict_occurrences: 135857
+  fine_only_conflict_fingerprints: 71
+  fine_only_conflict_occurrences: 150
+  raw_primary_consistent_unique_fingerprints: 15199406
+
+phase_3a1_evidence:
+  phase_3a_analysis_id: 295711a5637cf925
+  phase_3a1_analysis_id: e9d3fe40ed8d9b8f
+  canonical_mitm_records: 365
+  raw_csv_rows: 1229
+  pcap_packets: 1229
+  comparable_ip_rows: 341
+  ip_alignment_matches: 341
+  ip_alignment_mismatches: 0
+  packet_ordinal_alignment_accepted: true
+  bidirectional_flow_groups: 47
+  largest_bidirectional_flow_group: 146
+  split_assignment_created: false
+
+phase_3b_plan:
+  plan_id: 205406da53c1848385666fc9ed7ac6a7d1e700640d0f6fd65713e66561d32d88
+  status: full_primary_task_assignment_complete
+  split_id: b6616d2030f682906d205b0a105234a78a86ec995588fd4bbfe100ba2b6ca886
+  canonical_corpus_id: ea83ce6fa2f0ad01a673792dffb29ba91f7b399fbaf5afef6d98e162f11effe9
+  base_seed: 20260816
+  target_split_basis_points:
+    train: 7000
+    validation: 1500
+    test: 1500
+  group_policy: source_capture_plus_mitm_pcap_bidirectional_flow_v1
+  groups: 70
+  group_assignment_sha256: 647eb0b9a8814fa745781c20ecd38221de085e05771b23cc34abb588eace4c82
+  calibration_anchors_per_primary_class: 32
+  scoring_anchors_per_primary_class: 32
+  every_primary_family_in_every_planned_split: true
+  records: 15017480
+  realized_split_records:
+    train: 10122299
+    validation: 1624189
+    test: 3270992
+  anchors:
+    calibration: 192
+    scoring: 192
+    total: 384
+  federated_train_records_after_anchor_removal: 10121915
+  split_assignment_created: true
+  preprocessing_fitted: false
+  client_partition_created: true
+  primary_structural_gates_passed: true
+  fine_label_evaluation_approved: false
+  claim_boundary: >-
+    Raw source captures are disjoint except MITM, whose PCAP-derived bidirectional
+    flows are within-capture dependence surrogates. The design does not establish
+    independent capture-session generalization for MITM or capture-disjoint
+    fine-label evaluation.
+
+phase_3c_plan:
+  plan_id: a0d9418906b3b6a80f9ba2f9b99afc231c32ee0752569de5201772eb0ddb3046
+  status: full_preprocessing_complete_checksum_verified
+  split_id: b6616d2030f682906d205b0a105234a78a86ec995588fd4bbfe100ba2b6ca886
+  anchor_id: cdcd583d5ae65a350873f3dbc041020593263d4524505f198b5686405b1c18fd
+  base_seed: 20260816
+  fit_population: federated_train_after_anchor_removal
+  fit_records: 10121915
+  continuous_features: 38
+  categorical_features: 4
+  quantile_method: deterministic_sha256_threshold_sample_numpy_linear
+  quantile_sample_target: 1000000
+  lower_quantile: 0.001
+  upper_quantile: 0.999
+  standard_deviation: population_after_clipping
+  standard_deviation_epsilon: 1.0e-12
+  preprocessed_corpus_id: a9a1cdb3ec5e5ec8846be236432a1e0c478b170478e3e581dc7441356c86941a
+  preprocessor_id: c175c802c8c30049f0ddfcba72b44c1c020e52e7472b691b5488dc9d842bc7ff
+  quantile_sample_records: 998889
+  model_input_dimension: 56
+  transformed_records: 15017480
+  transformed_shards: 24
+  transformed_bytes: 652452670
+  output_inventory_sha256_verified: true
+  preprocessing_fitted: true
+  transformed_records_created: true
+  client_partition_created: true
+
+phase_3d_plan:
+  plan_id: 8560b9cb63fa1391e3a349242bbd368f328da383ef4a3119c10132e050b4361c
+  status: full_client_partition_complete_inventory_verified
+  preprocessed_corpus_id: a9a1cdb3ec5e5ec8846be236432a1e0c478b170478e3e581dc7441356c86941a
+  preprocessor_id: c175c802c8c30049f0ddfcba72b44c1c020e52e7472b691b5488dc9d842bc7ff
+  base_seed: 20260816
+  population: federated_train_after_anchor_removal
+  population_records: 10121915
+  num_clients: 50
+  minimum_samples_per_client: 128
+  profiles:
+    iid:
+      accepted_attempt: 0
+      minimum_client_records: 202437
+      maximum_client_records: 202440
+    dirichlet_0_1:
+      alpha: 0.1
+      accepted_attempt: 1
+      minimum_client_records: 295
+      maximum_client_records: 1579132
+    dirichlet_0_3:
+      alpha: 0.3
+      accepted_attempt: 0
+      minimum_client_records: 1867
+      maximum_client_records: 1034089
+    dirichlet_1_0:
+      alpha: 1.0
+      accepted_attempt: 0
+      minimum_client_records: 23503
+      maximum_client_records: 532715
+  assignment_layout: one_training_record_per_row_all_profiles
+  client_partition_id: 88ac4670d265e0e1b60f0e843c443e0d648a87dc9571b0c633ec52d0f40f67f8
+  assignment_shards: 24
+  assignment_records: 10121915
+  assignment_bytes: 376688181
+  output_inventory_sizes_verified: true
+  all_structural_gates_passed: true
+  client_partition_created: true
+  model_training_performed: false
+
+preparation_policy:
+  policy_id: 0f5f10b2e52ccb0ea0ff092339da5f62653b26f1bcdb0fb2eac25a8e5b5981d8
+  fingerprint_stage: after_validation_and_canonicalization
+  primary_conflict_action: exclude_entire_component
+  fine_only_conflict_action: keep_for_primary_exclude_from_fine_analysis
+  duplicate_action: keep_one_canonical_representative
+  representative_order: [source_file, source_row]
+  numeric_parser: finite_decimal_or_hex_to_canonical_decimal
+  categorical_columns:
+    - http.request.method
+    - http.request.version
+    - mqtt.conack.flags
+    - mqtt.protoname
+  dropped_columns:
+    - icmp.unused
+  continuous_columns:
+    - arp.opcode
+    - arp.hw.size
+    - icmp.checksum
+    - icmp.seq_le
+    - http.content_length
+    - http.response
+    - http.tls_port
+    - tcp.ack
+    - tcp.ack_raw
+    - tcp.checksum
+    - tcp.connection.fin
+    - tcp.connection.rst
+    - tcp.connection.syn
+    - tcp.connection.synack
+    - tcp.flags
+    - tcp.flags.ack
+    - tcp.len
+    - tcp.seq
+    - udp.stream
+    - udp.time_delta
+    - dns.qry.name.len
+    - dns.qry.qu
+    - dns.qry.type
+    - dns.retransmission
+    - dns.retransmit_request
+    - dns.retransmit_request_in
+    - mqtt.conflag.cleansess
+    - mqtt.conflags
+    - mqtt.hdrflags
+    - mqtt.len
+    - mqtt.msg_decoded_as
+    - mqtt.msgtype
+    - mqtt.proto_len
+    - mqtt.topic_len
+    - mqtt.ver
+    - mbtcp.len
+    - mbtcp.trans_id
+    - mbtcp.unit_id
+  closed_category_domains:
+    http.request.method:
+      zero_is_absent: true
+      allowed_text_tokens: [GET, OPTIONS, POST, PROPFIND, PUT, SEARCH, TRACE]
+    http.request.version:
+      zero_is_absent: true
+      allowed_text_tokens: [HTTP/1.0, HTTP/1.1]
+    mqtt.conack.flags:
+      allowed_numeric_codes: [0, 1]
+    mqtt.protoname:
+      zero_is_absent: true
+      allowed_text_tokens: [MQTT]
+
+labels:
+  raw_fine_label_aliases:
+    OS_Fingerprinting: Fingerprinting
+  family_labels:
+    - benign
+    - dos_ddos
+    - information_gathering
+    - injection
+    - malware
+    - man_in_the_middle
+  fine_labels:
+    - Backdoor
+    - DDoS_HTTP
+    - DDoS_ICMP
+    - DDoS_TCP
+    - DDoS_UDP
+    - Fingerprinting
+    - MITM
+    - Normal
+    - Password
+    - Port_Scanning
+    - Ransomware
+    - SQL_injection
+    - Uploading
+    - Vulnerability_scanner
+    - XSS
+  fine_to_family:
+    Backdoor: malware
+    DDoS_HTTP: dos_ddos
+    DDoS_ICMP: dos_ddos
+    DDoS_TCP: dos_ddos
+    DDoS_UDP: dos_ddos
+    Fingerprinting: information_gathering
+    MITM: man_in_the_middle
+    Normal: benign
+    Password: malware
+    Port_Scanning: information_gathering
+    Ransomware: malware
+    SQL_injection: injection
+    Uploading: injection
+    Vulnerability_scanner: information_gathering
+    XSS: injection
+
+quality_gates:
+  require_source_hash: true
+  require_group_disjoint_splits: true
+  require_exact_duplicate_components_within_one_split: true
+  require_primary_conflict_component_exclusion: true
+  require_fine_conflict_exclusion_from_secondary_analysis: true
+  require_canonical_deduplication_before_splitting: true
+  fit_preprocessor_on_federated_train_only: true
+  allow_ml_subset_as_independent_experiment_corpus: false

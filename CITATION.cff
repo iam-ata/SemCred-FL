@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the archived release."
 type: software
 title: "SemCred-FL: LLM-Guided Dual-View Credibility Aggregation for Robust Federated Intrusion Detection under Data Poisoning"
-version: 0.1.0
-date-released: 2026-09-04
+version: 0.1.1
+date-released: 2026-12-25
 abstract: >-
   Research implementation of SemCred-FL, a federated intrusion-detection
   aggregation method that combines offline semantic evidence with numerical

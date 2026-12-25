@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "semcred-fl"
-version = "0.1.0"
+version = "0.1.1"
 description = "Research implementation of LLM-guided dual-view credibility aggregation for federated intrusion detection"
 readme = "README.md"
 requires-python = ">=3.11"

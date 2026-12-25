@@ -19,13 +19,45 @@ tests, reproducibility documentation, and a Colab fail-safe notebook. Raw datase
 prepared data artifacts, model checkpoints, experimental outputs, baseline papers,
 and manuscript sources are intentionally excluded from version control.
 
+Current version: `0.1.1`
+
 Version `0.1.0` implements the data contracts and preparation pipeline, detector and
 local training, federated simulation, attack transformations, semantic-prior
 construction, dual-view credibility scoring, persistent trust aggregation, standard
 baselines, evaluation utilities, and the resumable Phase 12 clean experiment matrix.
-The full confirmatory attacked matrix, ablation study, sensitivity analysis, and
-efficiency campaign remain separate measured-execution gates. No unexecuted or
-synthetic result is presented as measured evidence.
+Version `0.1.1` adds the versioning rule system and restores the frozen dataset
+YAML contracts. The full confirmatory attacked matrix, ablation study, sensitivity
+analysis, and efficiency campaign remain separate measured-execution gates. No
+unexecuted or synthetic result is presented as measured evidence.
+
+## Install or download
+
+**From a release zip**
+
+1. Open the [v0.1.1 GitHub Release](https://github.com/iam-ata/SemCred-FL/releases/tag/v0.1.1).
+2. Download `semcred-fl-0.1.1.zip` (versioned) or `semcred-fl.zip` (same files,
+   generic name).
+3. Unzip the archive and follow the installation commands below.
+
+Local copies of those archives, when built, live at:
+
+- `dist/semcred-fl-0.1.1.zip`
+- `dist/semcred-fl.zip`
+
+**From git**
+
+```powershell
+git clone https://github.com/iam-ata/SemCred-FL.git
+cd SemCred-FL
+```
+
+Then create the Conda environment as described in Installation.
+
+## Versioning rules
+
+Every code, documentation, test, or packaging change ships as a new version. Do
+not reuse a version number. Do not move a published tag. Full rules are in
+[`docs/VERSIONING.md`](docs/VERSIONING.md).
 
 ## Method
 
@@ -121,13 +153,15 @@ conda run --no-capture-output -n semcred-fl ruff check src scripts tests
 conda run --no-capture-output -n semcred-fl ruff format --check src scripts tests
 conda run --no-capture-output -n semcred-fl mypy --strict src
 conda run --no-capture-output -n semcred-fl python -m pytest -q
+conda run --no-capture-output -n semcred-fl python scripts\check_version.py
 conda run --no-capture-output -n semcred-fl python scripts\audit_public_release.py
+conda run --no-capture-output -n semcred-fl python scripts\build_release_zip.py
 ```
 
 The release audit examines the exact Git candidate set, rejects datasets and
 generated artifacts, rejects oversized files, scans for high-confidence credential
-patterns, and verifies version and author consistency across `pyproject.toml`,
-`CITATION.cff`, and `.zenodo.json`.
+patterns, and verifies version and author consistency across `VERSION`,
+`pyproject.toml`, `CITATION.cff`, and `.zenodo.json`.
 
 ## Phase 12 clean experiment
 
@@ -197,11 +231,11 @@ Citation metadata are provided in [`CITATION.cff`](CITATION.cff). GitHub will ex
 these metadata through its **Cite this repository** panel. Zenodo metadata are in
 `.zenodo.json` and will be applied when a tagged GitHub release is archived.
 
-Until the first DOI-bearing release is published, cite version `0.1.0` as:
+Until the first DOI-bearing release is published, cite version `0.1.1` as:
 
 > Derakhshanfard, N., & Mohammadi, A. (2026). *SemCred-FL: LLM-Guided Dual-View
 > Credibility Aggregation for Robust Federated Intrusion Detection under Data
-> Poisoning* (Version 0.1.0) [Computer software].
+> Poisoning* (Version 0.1.1) [Computer software].
 
 After Zenodo assigns the DOI, use the citation displayed on the Zenodo record. The
 release procedure is documented in
